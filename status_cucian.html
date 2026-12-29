@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Wash · Status cucian</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --navy:#14313f; --navy-act:#2d5560; --navy-mute:#9db3bd;
+  --bg:#f1f5f5; --card:#fff; --ink:#14313f; --mute:#6b7f89; --line:#e3eaec; --field:#fff;
+  --green:#0b7f68; --green-d:#096b58; --amber:#8a6a12; --err:#b4382f;
+  --c0:#eaeff0; --c1:#e5eff9; --c2:#fdf1dc; --c3:#e1f3ec; --c4:#eaeff0;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b171e; --card:#12242e; --ink:#e8f0f3; --mute:#8fa5b0; --line:#223a47; --field:#12242e; --green:#2fb391; --green-d:#27a083; --amber:#e0b84a; --navy:#0f2530;
+    --c0:#16262f; --c1:#142b3d; --c2:#33291a; --c3:#173a35; --c4:#16262f; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0b171e; --card:#12242e; --ink:#e8f0f3; --mute:#8fa5b0; --line:#223a47; --field:#12242e; --green:#2fb391; --green-d:#27a083; --amber:#e0b84a; --navy:#0f2530;
+  --c0:#16262f; --c1:#142b3d; --c2:#33291a; --c3:#173a35; --c4:#16262f; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:12px;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+a{color:var(--green);font-weight:600;text-decoration:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+aside{background:var(--navy);color:#fff;padding:28px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-size:24px;font-weight:600;margin:0 0 16px 14px}
+.cap{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-mute);margin:0 0 28px 14px}
+nav a{display:flex;gap:12px;align-items:center;color:#fff;font-weight:500;font-size:11px;padding:11px 14px;border-radius:6px;margin-bottom:6px}
+nav a:hover{background:rgba(255,255,255,.07);text-decoration:none}
+nav a[aria-current=page]{background:var(--navy-act)}
+.side-foot{margin:auto 0 0 14px;padding-bottom:12px}
+.side-foot b{display:block;font-size:11px;margin-bottom:8px}
+.side-foot p{margin:0;font-size:8.5px;line-height:1.5;color:var(--navy-mute)}
+.logout{margin:12px 0 0 14px;padding:10px 14px;border:0;border-radius:6px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:11px;cursor:pointer}
+.logout:hover{background:rgba(255,255,255,.07)}
+.logout:disabled{opacity:.6;cursor:wait}
+.workspace{--bg:#fff;--card:#fff;--ink:#14313f;--mute:#6b7f89;--line:#e3eaec;--field:#fff;--green:#0b7f68;--green-d:#096b58;--amber:#8a6a12;--c0:#eaeff0;--c1:#e5eff9;--c2:#fdf1dc;--c3:#e1f3ec;--c4:#eaeff0;min-width:0;background:var(--bg);color:var(--ink);color-scheme:light}
+.top{background:var(--card);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:10px;color:var(--mute)}
+.top b{color:var(--navy);font-weight:600}
+main{padding:32px 24px 40px;min-width:0}
+h1{font-size:22px;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+.sub{margin:0 0 24px;color:var(--mute);font-size:11px}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.tools input,.tools select{height:38px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:0 14px;font:inherit;font-size:10px}
+.tools input{flex:1;min-width:200px}
+.tools select{min-width:130px}
+.cnt{font-size:9px;color:var(--mute);white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{border-radius:10px;padding:14px 12px 14px;min-height:300px}
+.col h2{margin:0 0 14px;display:flex;justify-content:space-between;font-size:10px;font-weight:600}
+.col h2 span{font-weight:400;color:var(--mute)}
+.o{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;cursor:pointer;transition:box-shadow .15s}
+.o:hover{box-shadow:0 2px 8px rgba(20,49,63,.12)}
+.o[aria-current=true]{border-color:var(--green)}
+.o .t{display:flex;justify-content:space-between;font-size:8px;color:var(--mute);margin-bottom:10px}
+.o .t b{color:var(--green);font-weight:600}
+.o .t .p{color:var(--green)}
+.o .t .p.no{color:var(--err)}
+.o .t .p::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:4px}
+.o h3{margin:0 0 8px;font-size:11px;font-weight:600}
+.o p{margin:0 0 6px;font-size:8.5px;color:var(--mute)}
+.o .act{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:8.5px;font-weight:600;color:var(--navy);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font-family:inherit;cursor:pointer}
+.more{background:none;border:0;font:inherit;font-size:8.5px;color:var(--mute);cursor:pointer;padding:4px 0;text-align:left}
+.more:hover{color:var(--ink)}
+.empty{font-size:9px;color:var(--mute);padding:8px 2px}
+.hist{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.hh{display:flex;justify-content:space-between;margin-bottom:22px;font-size:13px;font-weight:600}
+.hh span{font-size:10px;font-weight:400;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow-x:auto}
+.st{min-width:120px}
+.st b{display:block;font-size:10px;font-weight:600;color:var(--mute);margin-bottom:14px}
+.st b::before{content:"○ ";font-weight:400}
+.st small{font-size:8.5px;color:var(--mute)}
+.st.done b,.st.cur b{color:var(--green)}
+.st.done b::before,.st.cur b::before{content:"● ";color:var(--green)}
+.st.cur b{color:var(--amber)}
+.st.cur b::before{color:var(--amber)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:12px;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:820px){
+  body{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:18px 14px}
+  .side-foot{display:none}.cap{margin-bottom:12px}
+  nav{display:flex;gap:6px;overflow-x:auto}nav a{white-space:nowrap;margin:0}
+  main{padding:24px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <p class="logo">i wash</p>
+  <p class="cap">Laundry management</p>
+  <nav aria-label="Menu utama">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="status_cucian.html" aria-current="page">Status cucian</a>
+    <a href="pelanggan.html">Pelanggan</a>
+    <a href="layanan.html">Layanan &amp; paket</a>
+    <a href="laporanowner.html">Laporan owner</a>
+  </nav>
+  <div class="side-foot"><b>Bersih. Rapi. Terkendali.</b><p>Satu tempat untuk semua<br>urusan laundry Anda.</p></div>
+  <button class="logout" type="button" data-iwash-logout>Logout</button>
+</aside>
+<div class="workspace">
+  <div class="top"><span>Status cucian</span><b>Admin / Kasir</b></div>
+  <main>
+    <h1>Status cucian</h1>
+    <p class="sub">Setiap tahap tercatat. Tidak ada cucian yang terlewat.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Cari nomor pesanan atau pelanggan..." aria-label="Cari pesanan">
+      <select id="d" aria-label="Filter tanggal"><option value="">Semua tanggal</option><option>22 Nov</option><option>23 Nov</option></select>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="board" id="board"></div>
+    <section class="hist" aria-live="polite">
+      <div class="hh"><div id="hT"></div><span id="hC"></span></div>
+      <div class="steps" id="steps"></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script src="api.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const toastEl=$('toast');
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2600)}
+const ST=['Diproses','Dicuci','Disetrika','Selesai','Sudah Diambil'];
+const ACT=['Mulai dicuci →','Lanjut disetrika →','Tandai selesai →','Konfirmasi diambil →','Lihat detail →'];
+let O=[],cur=null,open={},canAdvance=false;
+const full=o=>o.no;
+function match(o){
+  const q=$('q').value.trim().toLowerCase(),d=$('d').value;
+  return (!q||o.name.toLowerCase().includes(q)||full(o).toLowerCase().includes(q)||('#'+o.n).includes(q)||String(o.phone).replace(/\s/g,'').includes(q.replace(/\s/g,'')))&&(!d||o.inn===d);
+}
+function line3(o){return o.stage===3?'Siap untuk diambil':o.stage===4?'Diambil '+((o.hist.find(h=>h[0]===4)||[])[1]||''):(o.due||'Estimasi belum tersedia')}
+function card(o){
+  const action=canAdvance&&o.stage<4?ACT[o.stage]:ACT[4];
+  return `<article class="o" data-id="${o.id}" ${String(o.id)===String(cur)?'aria-current="true"':''}><div class="t"><b>${iwashEscape(full(o))}</b><span class="p ${o.paid?'':'no'}">${o.paid?'Lunas':'Belum lunas'}</span></div><h3>${iwashEscape(o.name)}</h3><p>${iwashEscape(o.svc)} · ${iwashEscape(o.qty)}</p><p>${iwashEscape(line3(o))}</p><button class="act" type="button">${action}</button></article>`;
+}
+function render(){
+  const selected=O.find(o=>String(o.id)===String(cur));
+  if(!selected)cur=O.length?O[0].id:null;
+  $('board').innerHTML=ST.map((s,i)=>{
+    const all=O.filter(o=>o.stage===i),list=all.filter(match),show=open[i]?list:list.slice(0,2),rest=list.length-show.length;
+    return `<section class="col" style="background:var(--c${i})"><h2>${s}<span>${all.length}</span></h2>${show.map(card).join('')||'<p class="empty">Tidak ada pesanan.</p>'}${rest>0?`<button class="more" data-c="${i}" type="button">Lihat ${rest} pesanan lainnya</button>`:open[i]&&list.length>2?`<button class="more" data-c="${i}" type="button">Sembunyikan</button>`:''}</section>`;
+  }).join('');
+  $('cnt').textContent=O.filter(o=>o.stage<4).length+' aktif · '+O.filter(o=>o.stage===4).length+' diambil';
+  hist();
+}
+function hist(){
+  const o=O.find(x=>String(x.id)===String(cur));
+  if(!o){$('hT').textContent='Riwayat status';$('hC').textContent='Pilih pesanan untuk melihat riwayat';$('steps').innerHTML='';return}
+  $('hT').textContent='Riwayat status · '+full(o);$('hC').textContent=o.name;
+  $('steps').innerHTML=ST.map((s,i)=>{
+    const h=o.hist.find(x=>x[0]===i),cls=i<o.stage||(i===o.stage&&o.stage===4)?'done':i===o.stage?'cur':'';
+    return `<div class="st ${cls}"><b>${s}</b><small>${h?iwashEscape(h[1]):'Menunggu proses'}</small></div>`;
+  }).join('');
+}
+$('board').onclick=async e=>{
+  const m=e.target.closest('.more');if(m){open[m.dataset.c]=!open[m.dataset.c];render();return}
+  const c=e.target.closest('.o');
+  if(!c)return;
+  const o=O.find(x=>String(x.id)===c.dataset.id);
+  if(!o)return;
+  cur=o.id;
+  if(e.target.closest('.act')){
+    if(canAdvance&&o.stage<4){
+      const next=['dicuci','disetrika','selesai','diambil'][o.stage];
+      try{await iwashApi('orders.status',{method:'POST',data:{id:o.id,status:next}});await loadOrders();toast(full(o)+' · '+ST[o.stage+1])}
+      catch(error){if(error.code==='payment_required'){window.location.href='detailtransaksi.html?id='+encodeURIComponent(o.id);return}toast(error.message)}
+      return;
+    }
+    window.location.href='detailtransaksi.html?id='+encodeURIComponent(o.id);
+    return;
+  }
+  render();
+};
+function updateDateFilter(){
+  const selected=$('d').value,dates=[...new Set(O.map(o=>o.inn).filter(Boolean))];
+  $('d').innerHTML='<option value="">Semua tanggal</option>'+dates.map(date=>`<option value="${iwashEscape(date)}">${iwashEscape(date)}</option>`).join('');
+  if(dates.includes(selected))$('d').value=selected;
+}
+async function loadOrders(){
+  const result=await iwashApi('orders.list');
+  O=result.map(o=>({id:Number(o.id),no:o.no,n:o.n,phone:o.telepon||'',name:o.name,svc:o.svc,qty:o.qty,stage:Number(o.stage),due:o.due,inn:o.inn,paid:Boolean(o.paid),hist:Array.isArray(o.hist)?o.hist:[]}));
+  updateDateFilter();render();
+}
+$('q').oninput=$('d').onchange=render;
+async function init(){
+  const me=await iwashApi('me');
+  canAdvance=me.role==='admin_kasir';
+  await loadOrders();
+}
+init().catch(error=>toast(error.message));
+</script>
+</body>
+</html>
