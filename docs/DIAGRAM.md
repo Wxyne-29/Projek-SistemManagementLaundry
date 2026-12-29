@@ -1,10 +1,6 @@
 # Diagram Sistem I Wash (Manajemen Laundry)
 
-Stack: HTML + JavaScript, PHP (PDO), MySQL/MariaDB.
-
 ## 1. Use Case Diagram
-
-Mermaid belum punya tipe use case bawaan, sehingga digambar dengan flowchart.
 
 ```mermaid
 flowchart LR
@@ -41,8 +37,6 @@ flowchart LR
 ```
 
 ## 2. Class Diagram
-
-Backend ditulis secara prosedural, jadi diagram ini menggambarkan model data (tabel di `database.sql`). Method menunjukkan aksi pada `api.php`.
 
 ```mermaid
 classDiagram
@@ -246,8 +240,6 @@ sequenceDiagram
 ```
 
 ## 5. Deployment Diagram
-
-Konfigurasi untuk menjalankan secara lokal (misalnya dengan XAMPP).
 
 ```mermaid
 flowchart LR
