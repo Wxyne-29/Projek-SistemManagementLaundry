@@ -33,4 +33,4 @@ VALUES ('Owner', 'owner@example.com', 'TEMPEL_HASH_DI_SINI', 'owner', 1);
 - SRS: [docs/SRS_AplikasiManajemenLaundry_Kel2](docs/SRS_AplikasiManajemenLaundry_Kel2.pdf)
 - Diagram sistem: [docs/DIAGRAM.md](docs/DIAGRAM.md)
 ## Pengujian
-- [docs/Pengujian_Black_Box_Aplikasi_I_Wash](docs/Pengujian_Black_Box_Aplikasi_I_Wash.pdf)
+- [docs/Pengujian Black Box Aplikasi I Wash](docs/Pengujian_Black_Box_Aplikasi_I_Wash.pdf)
